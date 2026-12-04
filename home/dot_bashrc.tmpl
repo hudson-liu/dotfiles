@@ -5,8 +5,8 @@
 # ------[Aliases]------
 alias ls='eza -l' # Better version of ls
 alias grep='grep --color=auto' # Prettier grep
-alias adam='setxkbmap -option caps:swapescape' # For normal keyboard use
-alias ramiel='setxkbmap -option' # For split ergomech usage
+alias adm='setxkbmap -option caps:swapescape' # For normal keyboard use
+alias rml='setxkbmap -option' # For split ergomech usage
 alias nv="nvim"
 alias v='source ~/documents/envs/env_runner.sh' # Venv selector for Python
 alias n='dunstctl set-paused toggle && echo "Paused:" && dunstctl is-paused' # Toggle Notifications
@@ -39,3 +39,7 @@ export GOPATH=$HOME/.go_workspace
 catnap
 
 export PATH="$HOME/.local/bin:$PATH"
+{{ if eq .fullname "Hudson Liu" }}
+export GEM_HOME="$(gem env user_gemhome)"
+export PATH="$PATH:$GEM_HOME/bin"
+{{ end }}

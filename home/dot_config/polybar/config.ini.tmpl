@@ -8,7 +8,7 @@ alert = #FF757F
 disabled = #444a73
 
 [bar/TokyoNight]
-monitor = {{ .primary_monitor }}
+monitor = ${env:MONITOR}
 monitor-fallback = {{ .secondary_monitor }}
 dpi = {{ .dpi }}
 width = 97.95%

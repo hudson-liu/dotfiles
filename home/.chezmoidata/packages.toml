@@ -15,13 +15,14 @@ core_apps = [
 auxiliary_pkgs = [
   # Thunar
   "tumbler",
-  "thunar-archive-plugin", "7zip", "zip", "unzip",
+  "thunar-archive-plugin", 
   "thunar-media-tags-plugin",
   "thunar-volman",
   "gvfs",
   "udisks2",
   "ntfs-3g",
   "poppler-glib",
+  "7zip", "zip", "unzip", "xarchiver",
   # Zathura
   "zathura-pdf-mupdf",
   # Neovim

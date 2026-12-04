@@ -108,9 +108,18 @@ super + {_,shift + }c
 # Focus adjacent desktop
 super + bracket{left,right}
   bspc desktop -f {prev,next}.local
+# Swap the laptop and virtual monitor views
+super + Tab
+  if [ "$(bspc query -M -m pointed --names)" = Virtual ]; then \
+    bspc monitor Virtual -g 1920x1200+1920+0; \
+    bspc monitor {{ .primary_monitor }} -g 1920x1200+0+0 -f; \
+  else \
+    bspc monitor {{ .primary_monitor }} -g 1920x1200+1920+0; \
+    bspc monitor Virtual -g 1920x1200+0+0 -f; \
+  fi
 # Focus/send-to given desktop
-super + {_,shift + }{1-8}
-    bspc {desktop -f,node -d} focused:^{1,2,4,5,6,7,9,10}
+super + {_,shift + }{1-9}
+    bspc {desktop -f,node -d} focused:^{1,2,3,5,6,7,9,10,11}
 
 # -----[Preselect]-----
 # Preselect direction
