@@ -1,14 +1,5 @@
 #! /bin/sh
 
-# -----[Autostart Applications]-----
-pgrep -x sxhkd > /dev/null || sxhkd &
-picom & # Compositor
-flashfocus & # Shows active windows
-/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & # Manages GUI authenatication
-xss-lock --transfer-sleep-lock -- betterlockscreen -l blur & # Locks Laptop
-xautolock -time 5 -locker "systemctl suspend" -detectsleep & # Auto-sleep (Inactivity)
-fcitx5 &
-
 # -----[Monitor Calibration]-----
 vibrant-cli {{ .primary_monitor }} {{ .saturation }} &
 xrandr --fb 3840x1200 # TODO: dont hardcode this
@@ -17,7 +8,16 @@ if ! bspc query -M -m Virtual; then
     bspc wm -a Virtual 1920x1200+1920+0
     bspc monitor Virtual -d V1 V2
 fi
-bash ~/.config/polybar/launch.sh & # Status Bar
+
+# -----[Autostart Applications]-----
+pgrep -x sxhkd > /dev/null || sxhkd &
+picom & # Compositor
+flashfocus & # Shows active windows
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & # Manages GUI authenatication
+bash ~/.config/polybar/launch.sh &
+xss-lock --transfer-sleep-lock -- betterlockscreen -l blur & # Locks Laptop
+xautolock -time 5 -locker "systemctl suspend" -detectsleep & # Auto-sleep (Inactivity)
+fcitx5 &
 {{ if eq .fullname "Hudson Liu" }}
 # -----[Xinput Configuration]-----
 DEVICE_NAME="Apple Inc. Magic Trackpad"
