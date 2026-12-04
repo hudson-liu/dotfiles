@@ -4,6 +4,8 @@
 vibrant-cli {{ .primary_monitor }} {{ .saturation }} &
 xrandr --fb 3840x1200 # TODO: dont hardcode this
 xrandr --setmonitor Virtual 1920/344x1200/215+1920+0 none
+xrandr --setmonitor '*Desktop' 3840/688x1200/215+0+0 {{ .primary_monitor }}
+xrandr --setmonitor Laptop 1920/344x1200/215+0+0 none
 if ! bspc query -M -m Virtual; then
     bspc wm -a Virtual 1920x1200+1920+0
     bspc monitor Virtual -d V1 V2

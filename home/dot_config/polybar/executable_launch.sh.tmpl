@@ -6,7 +6,7 @@ polybar-msg cmd quit
 # Launch bar
 echo "---" | tee -a /tmp/polybar1.log 
 echo "---" | tee -a /tmp/polybar2.log 
-MONITOR={{ .primary_monitor }} polybar TokyoNight 2>&1 | tee -a /tmp/polybar1.log & disown
+MONITOR=Laptop polybar TokyoNight 2>&1 | tee -a /tmp/polybar1.log & disown
 MONITOR=Virtual polybar TokyoNight 2>&1 | tee -a /tmp/polybar2.log & disown
 
 echo "Bars launched..."
